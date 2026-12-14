@@ -176,7 +176,7 @@ SmartStage/
 │       ├── services/    (stageService.js, appels HTTP)
 │       └── App.jsx
 |__ .gitignore
-├── docs/                (captures)
+├── docs/                (captures et architecture)
 └── README.md
 ```
 
