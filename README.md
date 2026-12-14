@@ -18,7 +18,6 @@ React → Controller NestJS → Service NestJS → Prisma → MySQL
 React ←──────────────── Réponse JSON ←─────────────────┘
 ```
 
-![Architecture](docs/architecture.png)
 
 ## Technologies
 
@@ -155,19 +154,6 @@ Exemple de corps pour `POST /stages` :
 - Ajout, modification et suppression (avec confirmation)
 - Interface responsive (mobile, tablette, ordinateur)
 
-## Captures d'écran
-
-| Liste des offres | Détails d'une offre |
-|---|---|
-| ![Liste](docs/liste.png) | ![Détails](docs/details.png) |
-
-| Formulaire d'ajout | Table `stages` dans phpMyAdmin |
-|---|---|
-| ![Formulaire](docs/formulaire.png) | ![phpMyAdmin](docs/phpmyadmin.png) |
-
-| Test de l'API (Postman / Thunder Client) |
-|---|
-| ![API](docs/api.png) |
 
 ## Structure du projet
 
