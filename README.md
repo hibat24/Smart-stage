@@ -192,7 +192,7 @@ SmartStage/
 | ![Formulaire](docs/screenshots/formulairedajout.png) | ![phpMyAdmin](docs/screenshots/basedonnees.png) |
 
 | Test de l'API (Postman ) and responsive |
-|---|
+|---|---|
 | ![Post](docs/screenshots/post.png) | ![Patch](docs/screenshots/patch.png)|
 |![responsive](docs/screenshots/responsive.png)|
 
