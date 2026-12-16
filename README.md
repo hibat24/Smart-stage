@@ -18,6 +18,8 @@ React → Controller NestJS → Service NestJS → Prisma → MySQL
 React ←──────────────── Réponse JSON ←─────────────────┘
 ```
 
+![Architecture](docs/architecturee.png)
+
 
 ## Technologies
 
@@ -179,6 +181,21 @@ SmartStage/
 ├── docs/                (captures et architecture)
 └── README.md
 ```
+## Captures d'écran
+
+| Liste des offres | Détails d'une offre |
+|---|---|
+| ![Page principale](docs/screenshots/pageprincipale.pngliste.png) | ![Détails](docs/screenshots/Detailstages.png) |
+
+| Formulaire d'ajout | Table `stages` dans phpMyAdmin |
+|---|---|
+| ![Formulaire](docs/screenshots/formulairedajout.png) | ![phpMyAdmin](docs/screenshots/basedonnees.png) |
+
+| Test de l'API (Postman ) and responsive |
+|---|
+| ![Post](docs/screenshots/post.png) | ![Patch](docs/screenshots/patch.png)|
+|![responsive](docs/screenshots/responsive.png)|
+
 
 ## Dépannage
 
