@@ -185,7 +185,7 @@ SmartStage/
 
 | Liste des offres | Détails d'une offre |
 |---|---|
-| ![Page principale](docs/screenshots/pageprincipale.pngliste.png) | ![Détails](docs/screenshots/Detailstages.png) |
+| ![Page principale](docs/screenshots/pageprincipale.png) | ![Détails](docs/screenshots/Detailstages.png) |
 
 | Formulaire d'ajout | Table `stages` dans phpMyAdmin |
 |---|---|
