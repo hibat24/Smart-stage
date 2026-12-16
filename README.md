@@ -191,9 +191,13 @@ SmartStage/
 |---|---|
 | ![Formulaire](docs/screenshots/formulairedajout.png) | ![phpMyAdmin](docs/screenshots/basedonnees.png) |
 
-| Test Post| Test Patch| Test Delete| Test Get|
+| Test Post| Test Patch|
 |---|---|---|---|
-| ![Post](docs/screenshots/post.png) | ![Patch](docs/screenshots/patch.png)|![Delete](docs/screenshots/Delete.png)|![Get](docs/screenshots/Get.png)|
+| ![Post](docs/screenshots/post.png) | ![Patch](docs/screenshots/patch.png)|
+
+|Test Delete| Test Get|
+|---|---|
+| ![Delete](docs/screenshots/Delete.png)|![Get](docs/screenshots/Get.png)|
 
 |Responsive|
 |---|
