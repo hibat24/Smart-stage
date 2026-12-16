@@ -191,9 +191,9 @@ SmartStage/
 |---|---|
 | ![Formulaire](docs/screenshots/formulairedajout.png) | ![phpMyAdmin](docs/screenshots/basedonnees.png) |
 
-| Test de l'API (Post)| Test de l'API(Patch)|
-|---|---|
-| ![Post](docs/screenshots/post.png) | ![Patch](docs/screenshots/patch.png)|
+| Test Post| Test Patch| Test Delete| Test Get|
+|---|---|---|---|
+| ![Post](docs/screenshots/post.png) | ![Patch](docs/screenshots/patch.png)|![Delete](docs/screenshots/Delete.png)|![Get](docs/screenshots/Get.png)|
 
 |Responsive|
 |---|
