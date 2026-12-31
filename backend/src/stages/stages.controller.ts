@@ -16,7 +16,7 @@ import { StagesService } from './stages.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
-
+import { CreateStageDto, UpdateStageDto } from './stage.dto';
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Controller('stages')
 export class StagesController {
@@ -41,7 +41,7 @@ export class StagesController {
   // ADMIN uniquement
   @Post()
   @Roles('ADMIN')
-  create(@Body() data: any) {
+  create(@Body() data: CreateStageDto) {
     return this.stagesService.create(data);
   }
 
@@ -49,7 +49,7 @@ export class StagesController {
   @Roles('ADMIN')
   update(
     @Param('id', ParseIntPipe) id: number,
-    @Body() data: any,
+    @Body() data: UpdateStageDto,
   ) {
     return this.stagesService.update(id, data);
   }

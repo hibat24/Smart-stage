@@ -31,7 +31,7 @@ function StageForm({ initialData, onSubmit, onCancel }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
 
-      <h2 className="text-2xl font-bold text-blue-600 mb-4">
+      <h2 className="text-2xl font-bold text-pink-600 mb-4">
         {initialData ? 'Modifier une offre' : 'Ajouter une offre'}
       </h2>
 

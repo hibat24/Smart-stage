@@ -1,7 +1,7 @@
-
 import { useState, useEffect } from 'react'
 
 import StageCard from '../components/StageCard'
+import MonProfil from '../components/MonProfil'
 
 import { createCandidature } from '../services/candidatureService'
 
@@ -9,10 +9,6 @@ import {
   getStages,
   getStageById
 } from '../services/stageService'
-
-// ID provisoire de l'étudiant
-// À remplacer par l'ID réel dans la table users
-
 
 function EspaceEtudiant() {
 
@@ -139,6 +135,8 @@ function EspaceEtudiant() {
   function handleFermerDetails() {
     setSelectedStage(null)
     setMessageCandidature('')
+    setError(null)
+    setSucces(null)
   }
 
   // 11. Affichage de l'espace étudiant
@@ -146,6 +144,9 @@ function EspaceEtudiant() {
     <div className="min-h-screen bg-gray-100">
 
       <main className="max-w-6xl mx-auto px-4 py-8">
+
+        {/* Profil et compétences */}
+        <MonProfil />
 
         {/* Titre */}
         <h1 className="text-2xl font-bold text-gray-800 mb-6">
@@ -198,7 +199,7 @@ function EspaceEtudiant() {
           {/* Bouton Réinitialiser */}
           <button
             onClick={handleReset}
-            className="bg-gray-600 text-white px-5 py-3 rounded-lg hover:bg-gray-700 transition"
+            className="bg-violet-600 text-white px-5 py-3 rounded-lg hover:bg-violet-700 transition"
           >
             Réinitialiser
           </button>
@@ -257,7 +258,7 @@ function EspaceEtudiant() {
           <div className="bg-white rounded-xl shadow-xl p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto">
 
             {/* Titre du stage */}
-            <h2 className="text-2xl font-bold text-blue-600 mb-4">
+            <h2 className="text-2xl font-bold text-pink-600 mb-4">
               {selectedStage.titre}
             </h2>
 
@@ -332,10 +333,23 @@ function EspaceEtudiant() {
               <button
                 onClick={handlePostuler}
                 disabled={envoiEnCours}
-                className="mt-3 bg-green-600 hover:bg-green-700 disabled:bg-gray-400 text-white px-5 py-2 rounded-lg transition"
+                className="mt-3 bg-pink-600 hover:bg-pink-700 disabled:bg-gray-400 text-white px-5 py-2 rounded-lg transition"
               >
                 {envoiEnCours ? 'Envoi en cours...' : 'Postuler'}
               </button>
+
+              {/* Messages visibles dans la fenêtre */}
+              {succes && (
+                <p className="bg-green-100 text-green-800 p-3 rounded mt-3">
+                  {succes}
+                </p>
+              )}
+
+              {error && (
+                <p className="bg-red-100 text-red-700 p-3 rounded mt-3">
+                  Erreur : {error}
+                </p>
+              )}
 
             </div>
 
@@ -344,7 +358,7 @@ function EspaceEtudiant() {
 
               <button
                 onClick={handleFermerDetails}
-                className="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition"
+                className="bg-slate-600 text-white px-5 py-2 rounded-lg hover:bg-slate-700 transition"
               >
                 Fermer
               </button>

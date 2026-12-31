@@ -186,7 +186,7 @@ function EspaceAdmin() {
             setError(null)
             setSucces(null)
           }}
-          className="bg-slate-600 text-white px-5 py-3 rounded-lg hover:bg-slate-700 mb-6"
+          className="bg-violet-600 text-white px-5 py-3 rounded-lg hover:bg-violet-700 mb-6"
         >
           + Ajouter une offre
         </button>
@@ -223,7 +223,7 @@ function EspaceAdmin() {
           {/* Bouton Réinitialiser */}
           <button
             onClick={handleReset}
-            className="bg-gray-600 text-white px-5 py-3 rounded-lg hover:bg-gray-700 transition"
+            className="bg-violet-600 text-white px-5 py-3 rounded-lg hover:bg-violet-700 transition"
           >
             Réinitialiser
           </button>
@@ -304,6 +304,7 @@ function EspaceAdmin() {
                 setStageEnEdition(null)
               }}
             />
+            {error && <p className="text-red-700 mb-3">{error}</p>}
 
           </div>
         </div>

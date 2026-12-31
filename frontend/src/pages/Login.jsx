@@ -71,7 +71,7 @@ export default function Login() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-pink-600 text-white p-3 rounded-lg hover:bg-blue-700 disabled:opacity-50"
+          className="w-full bg-pink-600 text-white p-3 rounded-lg hover:bg-pink-700 disabled:opacity-50"
         >
           {loading ? 'Connexion...' : 'Se connecter'}
         </button>

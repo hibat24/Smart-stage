@@ -1,14 +1,14 @@
 # SmartStage
 
-Application full stack de consultation et de gestion des offres de stage.
+Application full stack de gestion des offres de stage et des candidatures.
 
-- **Auteur :** Hiba jaber
-- **Filière :** Bachelor IIADS, EST Béni Mellal
-- **Module :**  Architecture Web pour IA 
+- **Auteur :** Hiba Jaber
+- **Filière :** Bachelor 2IADS, EST Béni Mellal
+- **Module :** Architecture Web pour l'IA
 
 ## Description
 
-SmartStage permet de consulter, rechercher, filtrer par ville, ajouter, modifier et supprimer des offres de stage. Le frontend React communique avec une API REST NestJS qui lit et écrit dans une base MySQL via Prisma.
+SmartStage propose deux espaces. L'administrateur publie et gère les offres et consulte les candidatures classées par score. L'étudiant gère ses compétences, consulte les offres et postule. Le frontend React communique avec une API REST NestJS qui lit et écrit dans une base MySQL via Prisma.
 
 ## Architecture
 
@@ -20,13 +20,12 @@ React ←──────────────── Réponse JSON ←─�
 
 ![Architecture](docs/architecturee.png)
 
-
 ## Technologies
 
 | Partie | Technologies |
 |---|---|
-| Frontend | React, Vite, Tailwind CSS v4 |
-| Backend | NestJS 11, Prisma 6 |
+| Frontend | React, Vite, React Router, Tailwind CSS v4 |
+| Backend | NestJS 11, Prisma 6, JWT, bcryptjs, class-validator |
 | Base de données | MySQL (XAMPP) |
 | Outils | Node.js 22 LTS, pnpm 10 |
 
@@ -43,7 +42,7 @@ React ←──────────────── Réponse JSON ←─�
 
 ```bash
 git clone https://github.com/hibat24/Smart-stage.git
-cd smartstage
+cd Smart-stage
 ```
 
 ### 2. Créer la base de données vide
@@ -52,7 +51,7 @@ cd smartstage
 2. Ouvrir `http://localhost/phpmyadmin`.
 3. Créer une base vide nommée `smartstage` (interclassement `utf8mb4_general_ci`).
 
-Aucune table n'est créée manuellement : Prisma s'en charge.
+Les tables sont créées par Prisma.
 
 ### 3. Configurer et lancer le backend
 
@@ -62,41 +61,28 @@ pnpm install
 cp .env.example .env
 ```
 
-Sous Windows PowerShell, utilisez `copy .env.example .env`.
+Sous Windows PowerShell, utiliser `copy .env.example .env`.
 
-Vérifier `DATABASE_URL` dans `.env` (adapter le mot de passe si nécessaire) :
+Vérifier les variables dans `backend/.env` :
 
 ```
 DATABASE_URL="mysql://root:@localhost:3306/smartstage"
+JWT_SECRET="une_longue_valeur_secrete"
 ```
 
-Créer les tables à partir du modèle Prisma et générer le client :
+Appliquer les migrations, générer le client Prisma et lancer le serveur :
 
 ```bash
-pnpm prisma migrate dev --name init
+pnpm prisma migrate dev
 pnpm prisma generate
-```
-
-Lancer le serveur :
-
-```bash
 pnpm start:dev
 ```
 
 L'API est disponible sur `http://localhost:3000`.
 
-### 4. Insérer les données initiales
+### 4. Lancer le frontend
 
-Au choix :
-
-- **phpMyAdmin :** ouvrir `smartstage` → table `stages` → onglet **Insérer**, puis saisir les offres (laisser `id` vide, il est auto-incrémenté).
-- **Script SQL :** onglet **Importer** de phpMyAdmin avec le fichier `backend/prisma/seed.sql`.
-
-Le jeu initial contient [5 ou 6] offres, dont au moins une à Rabat.
-
-### 5. Lancer le frontend
-
-Dans un second terminal :
+Dans un second terminal, à la racine du projet :
 
 ```bash
 cd frontend
@@ -106,32 +92,51 @@ pnpm dev
 
 L'application est disponible sur `http://localhost:5173`.
 
+### 5. Créer un administrateur
+
+L'inscription crée toujours un compte étudiant. Pour obtenir un administrateur :
+
+1. S'inscrire dans l'application.
+2. Exécuter dans phpMyAdmin, avec l'email utilisé :
+
+```sql
+UPDATE users SET role='ADMIN' WHERE email='admin@example.com';
+```
+
+3. Se connecter (se déconnecter d'abord si nécessaire).
+
+Les offres peuvent ensuite être ajoutées depuis l'espace administrateur.
+
 ## Modèle de données
 
-Table `stages` (modèle Prisma `Stage`) :
+| Table | Colonnes principales |
+|---|---|
+| `users` | id, nom, email (unique), password (haché), role, skills |
+| `stages` | id, titre, entreprise, ville, domaine, duree, description, competences |
+| `candidatures` | id, message, createdAt, userId, stageId |
 
-| Colonne | Type | Contrainte |
-|---|---|---|
-| id | Int | clé primaire, auto-incrément |
-| titre | VARCHAR(150) | obligatoire |
-| entreprise | VARCHAR(100) | obligatoire |
-| ville | VARCHAR(100) | obligatoire |
-| domaine | VARCHAR(100) | obligatoire |
-| duree | VARCHAR(50) | obligatoire |
-| description | TEXT | obligatoire |
+Une candidature relie un étudiant à une offre. Un étudiant ne peut postuler qu'une fois à la même offre. La suppression d'une offre supprime ses candidatures.
 
 ## Routes de l'API
 
-| Méthode | Route | Fonctionnalité |
-|---|---|---|
-| GET | `/stages` | Liste des offres |
-| GET | `/stages/:id` | Détails d'une offre |
-| GET | `/stages/ville/:ville` | Filtrage par ville |
-| POST | `/stages` | Ajout d'une offre |
-| PATCH | `/stages/:id` | Modification d'une offre |
-| DELETE | `/stages/:id` | Suppression d'une offre |
+| Méthode | Route | Accès | Fonctionnalité |
+|---|---|---|---|
+| POST | `/auth/register` | Public | Inscription étudiant |
+| POST | `/auth/login` | Public | Connexion |
+| GET | `/auth/me` | Connecté | Voir son profil |
+| PATCH | `/auth/me` | Connecté | Modifier ses compétences |
+| GET | `/stages` | Connecté | Liste des offres |
+| GET | `/stages/:id` | Connecté | Détails d'une offre |
+| GET | `/stages/ville/:ville` | Connecté | Offres d'une ville |
+| POST | `/stages` | Admin | Ajouter une offre |
+| PATCH | `/stages/:id` | Admin | Modifier une offre |
+| DELETE | `/stages/:id` | Admin | Supprimer une offre |
+| POST | `/candidatures` | Étudiant | Postuler |
+| GET | `/candidatures` | Admin | Candidatures classées par score (`?stageId=` pour filtrer) |
 
-Codes d'erreur : `404` si l'offre n'existe pas, `400` si l'identifiant n'est pas un nombre valide.
+Les routes protégées demandent l'en-tête `Authorization: Bearer <token>`. Le token expire après 1 heure.
+
+Principaux codes d'erreur : `400` données invalides, `401` token absent ou invalide, `403` rôle non autorisé, `404` ressource introuvable, `409` email déjà utilisé ou candidature en double.
 
 Exemple de corps pour `POST /stages` :
 
@@ -142,45 +147,59 @@ Exemple de corps pour `POST /stages` :
   "ville": "Casablanca",
   "domaine": "Cybersécurité",
   "duree": "3 mois",
-  "description": "Participation à des audits de sécurité."
+  "description": "Participation à des audits de sécurité.",
+  "competences": "Linux, Réseaux"
 }
 ```
 
+## Matching
+
+Les compétences sont saisies sous forme de liste séparée par des virgules. La comparaison ignore les majuscules et les doublons.
+
+```
+Score = compétences communes / compétences demandées × 100
+```
+
+Si l'offre ne demande aucune compétence, le score est 0.
+
 ## Fonctionnalités
 
-- Liste des offres avec chargement et gestion des erreurs
+- Inscription, connexion et déconnexion
+- Routes protégées selon le rôle
+- Profil étudiant avec compétences modifiables
 - Recherche par titre et filtre par ville
-- Compteur de résultats et message si aucune offre ne correspond
-- Bouton de réinitialisation des filtres
-- Détails d'une offre
-- Ajout, modification et suppression (avec confirmation)
-- Interface responsive (mobile, tablette, ordinateur)
-
+- Détails d'une offre et envoi d'une candidature
+- Ajout, modification et suppression des offres (avec confirmation)
+- Candidatures filtrées par offre et classées par score
+- Messages de confirmation et d'erreur
+- Interface responsive
 
 ## Structure du projet
 
 ```
-SmartStage/
+Smart-stage/
 ├── backend/
-│   ├── prisma/
-│   │   ├── schema.prisma
-│   │   └── migrations/
+│   ├── prisma/          (schema.prisma, migrations)
 │   ├── src/
-│   │   ├── prisma/      (PrismaModule, PrismaService)
-│   │   ├── stages/      (StagesModule, StagesService, StagesController)
+│   │   ├── auth/
+│   │   ├── candidatures/
+│   │   ├── matching/
+│   │   ├── prisma/
+│   │   ├── stages/
 │   │   ├── app.module.ts
 │   │   └── main.ts
 │   └── .env.example
 ├── frontend/
 │   └── src/
-│       ├── components/  (Header, StageCard, StageForm)
-│       ├── data/        (stages.js, données simulées initiales)
-│       ├── services/    (stageService.js, appels HTTP)
+│       ├── components/
+│       ├── context/
+│       ├── pages/
+│       ├── services/
 │       └── App.jsx
-|__ .gitignore
 ├── docs/                (captures et architecture)
 └── README.md
 ```
+
 ## Captures d'écran
 
 | Liste des offres | Détails d'une offre |
@@ -191,18 +210,17 @@ SmartStage/
 |---|---|
 | ![Formulaire](docs/screenshots/formulairedajout.png) | ![phpMyAdmin](docs/screenshots/basedonnees.png) |
 
-| Test Post| Test Patch|
+| Test POST | Test PATCH |
 |---|---|
-| ![Post](docs/screenshots/post.png) | ![Patch](docs/screenshots/patch.png)|
+| ![Post](docs/screenshots/post.png) | ![Patch](docs/screenshots/patch.png) |
 
-|Test Delete| Test Get|
+| Test DELETE | Test GET |
 |---|---|
-| ![Delete](docs/screenshots/Delete.png) | ![Get](docs/screenshots/Get.png)|
+| ![Delete](docs/screenshots/Delete.png) | ![Get](docs/screenshots/Get.png) |
 
-|Responsive|
+| Responsive |
 |---|
-|![responsive](docs/screenshots/responsive.png)|
-
+| ![Responsive](docs/screenshots/responsive.png) |
 
 ## Dépannage
 
