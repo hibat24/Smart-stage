@@ -186,7 +186,7 @@ function EspaceAdmin() {
             setError(null)
             setSucces(null)
           }}
-          className="bg-green-600 text-white px-5 py-3 rounded-lg hover:bg-green-700 mb-6"
+          className="bg-slate-600 text-white px-5 py-3 rounded-lg hover:bg-slate-700 mb-6"
         >
           + Ajouter une offre
         </button>
@@ -316,7 +316,7 @@ function EspaceAdmin() {
           <div className="bg-white rounded-xl shadow-xl p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto">
 
             {/* Titre du stage */}
-            <h2 className="text-2xl font-bold text-blue-600 mb-4">
+            <h2 className="text-2xl font-bold text-pink-600 mb-4">
               {selectedStage.titre}
             </h2>
 
@@ -384,7 +384,7 @@ function EspaceAdmin() {
                   setError(null)
                   setSucces(null)
                 }}
-                className="bg-yellow-500 text-white px-5 py-2 rounded-lg hover:bg-yellow-600 transition"
+                className="bg-teal-500 text-white px-5 py-2 rounded-lg hover:bg-teal-600 transition"
               >
                 Modifier
               </button>
@@ -398,7 +398,7 @@ function EspaceAdmin() {
 
               <button
                 onClick={handleFermerDetails}
-                className="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition"
+                className="bg-slate-600 text-white px-5 py-2 rounded-lg hover:bg-slate-700 transition"
               >
                 Fermer
               </button>

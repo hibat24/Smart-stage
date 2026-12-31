@@ -150,7 +150,7 @@ function StageForm({ initialData, onSubmit, onCancel }) {
 
         <button
           type="submit"
-          className="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700"
+          className="bg-pink-600 text-white px-5 py-2 rounded-lg hover:bg-pink-700"
         >
           Enregistrer
         </button>

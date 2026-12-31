@@ -162,7 +162,7 @@ function CandidaturesAdmin() {
 
                   {/* Offre et score */}
                   <div className="flex justify-between items-start gap-3 mb-4">
-                    <h2 className="text-lg font-bold text-blue-600">
+                    <h2 className="text-lg font-bold text-pink-600">
                       {candidature.stage?.titre || 'Offre inconnue'}
                     </h2>
 

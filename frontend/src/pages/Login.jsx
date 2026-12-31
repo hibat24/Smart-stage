@@ -33,7 +33,7 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-pink-100 px-4">
       <form
         onSubmit={handleSubmit}
         className="bg-white p-8 rounded-xl shadow-md w-full max-w-md"
@@ -71,14 +71,14 @@ export default function Login() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700 disabled:opacity-50"
+          className="w-full bg-pink-600 text-white p-3 rounded-lg hover:bg-blue-700 disabled:opacity-50"
         >
           {loading ? 'Connexion...' : 'Se connecter'}
         </button>
 
         <p className="text-center mt-5">
           Pas encore de compte ?{' '}
-          <Link to="/register" className="text-blue-600 font-semibold">
+          <Link to="/register" className="text-purple-600 font-semibold">
             S'inscrire
           </Link>
         </p>

@@ -1,7 +1,7 @@
 
 function Header() {
   return (
-    <header className="bg-blue-600 text-white py-6 px-4">
+    <header className="bg-pink-600 text-white py-6 px-4">
       <h1 className="text-3xl font-bold">
         SmartStage
       </h1>

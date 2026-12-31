@@ -22,61 +22,57 @@ export default function App() {
 
   const isAuthenticated = Boolean(user && token);
 
+  const linkStyle = ({ isActive }) =>
+    `px-4 py-2 rounded-lg border font-medium transition-all duration-200 ${
+      isActive
+        ? 'bg-pink-600 text-white border-pink-600 shadow-md'
+        : 'bg-white text-gray-700 border-gray-300 hover:bg-blue-50 hover:border-blue-500 hover:text-blue-600'
+    }`;
+
   return (
     <>
       <Header />
 
       {isAuthenticated && (
-        <nav className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap gap-4 items-center">
-          {user.role === 'ETUDIANT' && (
-            <NavLink
-              to="/etudiant"
-              className={({ isActive }) =>
-                isActive ? 'font-bold underline' : ''
-              }
+        <nav className="bg-white shadow-sm border-b">
+          <div className="max-w-6xl mx-auto px-4 py-4 flex flex-wrap gap-3 items-center">
+
+            {user.role === 'ETUDIANT' && (
+              <NavLink to="/etudiant" className={linkStyle}>
+                Espace étudiant
+              </NavLink>
+            )}
+
+            {user.role === 'ADMIN' && (
+              <>
+                <NavLink to="/admin" end className={linkStyle}>
+                  Admin : offres
+                </NavLink>
+
+                <NavLink to="/admin/candidatures" className={linkStyle}>
+                  Admin : candidatures
+                </NavLink>
+              </>
+            )}
+
+            <div className="flex-1" />
+
+            <span className="px-4 py-2 rounded-lg bg-gray-100 border border-gray-200 text-gray-700 font-medium">
+              Bonjour, {user.nom}
+            </span>
+
+            <button
+              onClick={logout}
+              className="px-4 py-2 rounded-lg border border-red-500 bg-white text-red-600 font-semibold hover:bg-red-600 hover:text-white transition-all duration-200"
             >
-              Espace étudiant
-            </NavLink>
-          )}
+              Déconnexion
+            </button>
 
-          {user.role === 'ADMIN' && (
-            <>
-              <NavLink
-                to="/admin"
-                end
-                className={({ isActive }) =>
-                  isActive ? 'font-bold underline' : ''
-                }
-              >
-                Admin : offres
-              </NavLink>
-
-              <NavLink
-                to="/admin/candidatures"
-                className={({ isActive }) =>
-                  isActive ? 'font-bold underline' : ''
-                }
-              >
-                Admin : candidatures
-              </NavLink>
-            </>
-          )}
-
-          <span className="text-gray-600">
-            Bonjour, {user.nom}
-          </span>
-
-          <button
-            onClick={logout}
-            className="text-red-600 font-semibold"
-          >
-            Déconnexion
-          </button>
+          </div>
         </nav>
       )}
 
       <Routes>
-        {/* Routes publiques */}
         <Route
           path="/login"
           element={
@@ -95,12 +91,10 @@ export default function App() {
           }
         />
 
-        {/* Routes réservées aux étudiants */}
         <Route element={<ProtectedRoute allowedRoles={['ETUDIANT']} />}>
           <Route path="/etudiant" element={<EspaceEtudiant />} />
         </Route>
 
-        {/* Routes réservées aux administrateurs */}
         <Route element={<ProtectedRoute allowedRoles={['ADMIN']} />}>
           <Route path="/admin" element={<EspaceAdmin />} />
           <Route
@@ -109,7 +103,6 @@ export default function App() {
           />
         </Route>
 
-        {/* Page d'accueil */}
         <Route
           path="/"
           element={

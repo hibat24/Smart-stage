@@ -95,14 +95,14 @@ export default function Register() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700 disabled:opacity-50"
+          className="w-full bg-pink-600 text-white p-3 rounded-lg hover:bg-blue-700 disabled:opacity-50"
         >
           {loading ? 'Inscription...' : "S'inscrire"}
         </button>
 
         <p className="text-center mt-5">
           Déjà un compte ?{' '}
-          <Link to="/login" className="text-blue-600 font-semibold">
+          <Link to="/login" className="text-purple-600 font-semibold">
             Se connecter
           </Link>
         </p>
