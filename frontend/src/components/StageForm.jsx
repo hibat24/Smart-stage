@@ -3,7 +3,7 @@ import { useState } from 'react'
 
 function StageForm({ initialData, onSubmit, onCancel }) {
 
-  // Initialiser les champs du formulaire
+  // 1. Initialiser les champs du formulaire
   const [form, setForm] = useState({
     titre: initialData?.titre || '',
     entreprise: initialData?.entreprise || '',
@@ -11,9 +11,10 @@ function StageForm({ initialData, onSubmit, onCancel }) {
     domaine: initialData?.domaine || '',
     duree: initialData?.duree || '',
     description: initialData?.description || '',
+    competences: initialData?.competences || ''
   })
 
-  // Modifier un champ
+  // 2. Modifier un champ
   function handleChange(e) {
     setForm({
       ...form,
@@ -21,7 +22,7 @@ function StageForm({ initialData, onSubmit, onCancel }) {
     })
   }
 
-  // Envoyer le formulaire
+  // 3. Envoyer le formulaire
   function handleSubmit(e) {
     e.preventDefault()
     onSubmit(form)
@@ -34,8 +35,11 @@ function StageForm({ initialData, onSubmit, onCancel }) {
         {initialData ? 'Modifier une offre' : 'Ajouter une offre'}
       </h2>
 
+      {/* Titre */}
       <div>
-        <label className="block mb-1 font-medium">Titre</label>
+        <label className="block mb-1 font-medium">
+          Titre
+        </label>
         <input
           type="text"
           name="titre"
@@ -46,8 +50,11 @@ function StageForm({ initialData, onSubmit, onCancel }) {
         />
       </div>
 
+      {/* Entreprise */}
       <div>
-        <label className="block mb-1 font-medium">Entreprise</label>
+        <label className="block mb-1 font-medium">
+          Entreprise
+        </label>
         <input
           type="text"
           name="entreprise"
@@ -58,8 +65,11 @@ function StageForm({ initialData, onSubmit, onCancel }) {
         />
       </div>
 
+      {/* Ville */}
       <div>
-        <label className="block mb-1 font-medium">Ville</label>
+        <label className="block mb-1 font-medium">
+          Ville
+        </label>
         <input
           type="text"
           name="ville"
@@ -70,8 +80,11 @@ function StageForm({ initialData, onSubmit, onCancel }) {
         />
       </div>
 
+      {/* Domaine */}
       <div>
-        <label className="block mb-1 font-medium">Domaine</label>
+        <label className="block mb-1 font-medium">
+          Domaine
+        </label>
         <input
           type="text"
           name="domaine"
@@ -82,8 +95,11 @@ function StageForm({ initialData, onSubmit, onCancel }) {
         />
       </div>
 
+      {/* Durée */}
       <div>
-        <label className="block mb-1 font-medium">Durée</label>
+        <label className="block mb-1 font-medium">
+          Durée
+        </label>
         <input
           type="text"
           name="duree"
@@ -94,8 +110,11 @@ function StageForm({ initialData, onSubmit, onCancel }) {
         />
       </div>
 
+      {/* Description */}
       <div>
-        <label className="block mb-1 font-medium">Description</label>
+        <label className="block mb-1 font-medium">
+          Description
+        </label>
         <textarea
           name="description"
           value={form.description}
@@ -106,7 +125,29 @@ function StageForm({ initialData, onSubmit, onCancel }) {
         />
       </div>
 
+      {/* Compétences */}
+      <div>
+        <label className="block mb-1 font-medium">
+          Compétences
+        </label>
+
+        <input
+          type="text"
+          name="competences"
+          value={form.competences}
+          onChange={handleChange}
+          placeholder="Séparées par des virgules : React, SQL"
+          className="w-full border rounded-lg px-3 py-2"
+        />
+
+        <p className="text-sm text-gray-500 mt-1">
+          Séparées par des virgules : React, SQL
+        </p>
+      </div>
+
+      {/* Boutons */}
       <div className="flex gap-3 pt-2">
+
         <button
           type="submit"
           className="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700"
@@ -121,6 +162,7 @@ function StageForm({ initialData, onSubmit, onCancel }) {
         >
           Annuler
         </button>
+
       </div>
 
     </form>

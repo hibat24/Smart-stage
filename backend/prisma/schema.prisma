@@ -21,6 +21,38 @@ model Stage {
   domaine     String @db.VarChar(100)
   duree       String @db.VarChar(50)
   description String @db.Text
+  competences String @default("") @db.VarChar(500)
+  candidatures Candidature[]
 
   @@map("stages")
   }
+
+enum Role {
+  ADMIN
+  ETUDIANT
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  nom          String        @db.VarChar(100)
+  email        String        @unique @db.VarChar(150)
+  password     String        @db.VarChar(255)
+  role         Role          @default(ETUDIANT)
+  skills       String        @default("") @db.VarChar(500)
+  candidatures Candidature[]
+
+  @@map("users")
+}
+
+model Candidature {
+  id        Int      @id @default(autoincrement())
+  message   String?  @db.Text
+  createdAt DateTime @default(now())
+  userId    Int
+  stageId   Int
+  user      User     @relation(fields: [userId], references: [id])
+  stage     Stage    @relation(fields: [stageId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, stageId])
+  @@map("candidatures")
+}
