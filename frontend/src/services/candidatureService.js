@@ -1,42 +1,49 @@
 
-const API_URL = 'http://localhost:3000/candidatures'
+import apiFetch from './api';
+
+const API_URL = '/candidatures';
 
 // Ajouter une candidature
-export async function createCandidature({ userId, stageId, message }) {
-  const response = await fetch(API_URL, {
+export async function createCandidature({ stageId, message }) {
+  const response = await apiFetch(API_URL, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ userId, stageId, message }),
-  })
+    body: JSON.stringify({ stageId, message }),
+  });
 
   if (response.status === 409) {
-    throw new Error('Vous avez déjà postulé à cette offre')
+    throw new Error('Vous avez déjà postulé à cette offre');
   }
 
   if (response.status === 404) {
-    throw new Error('Offre ou étudiant introuvable')
+    throw new Error('Offre ou étudiant introuvable');
+  }
+
+  if (response.status === 403) {
+    throw new Error('Accès réservé aux étudiants');
   }
 
   if (!response.ok) {
-    throw new Error("Erreur lors de l'envoi de la candidature")
+    throw new Error("Erreur lors de l'envoi de la candidature");
   }
 
-  return response.json()
+  return response.json();
 }
 
 // Récupérer les candidatures, avec un filtre facultatif par offre
 export async function getCandidatures(stageId) {
   const url = stageId
     ? `${API_URL}?stageId=${stageId}`
-    : API_URL
+    : API_URL;
 
-  const response = await fetch(url)
+  const response = await apiFetch(url);
 
-  if (!response.ok) {
-    throw new Error('Erreur lors du chargement des candidatures')
+  if (response.status === 403) {
+    throw new Error('Accès réservé aux administrateurs');
   }
 
-  return response.json()
+  if (!response.ok) {
+    throw new Error('Erreur lors du chargement des candidatures');
+  }
+
+  return response.json();
 }

@@ -7,6 +7,9 @@ import { StagesModule } from './stages/stages.module';
 import { CandidaturesModule } from './candidatures/candidatures.module';
 import { MatchingModule } from './matching/matching.module';
 import { ConfigModule } from '@nestjs/config';
+import { AuthModule } from './auth/auth.module';
+
+
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
@@ -14,6 +17,12 @@ import { ConfigModule } from '@nestjs/config';
     StagesModule,
     CandidaturesModule,
     MatchingModule,
+    ConfigModule.forRoot({ isGlobal: true }),
+    PrismaModule,
+    StagesModule,
+    CandidaturesModule,
+    MatchingModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],

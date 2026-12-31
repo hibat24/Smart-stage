@@ -12,7 +12,7 @@ import {
 
 // ID provisoire de l'étudiant
 // À remplacer par l'ID réel dans la table users
-const ETUDIANT_ID = 2
+
 
 function EspaceEtudiant() {
 
@@ -120,9 +120,8 @@ function EspaceEtudiant() {
       setSucces(null)
 
       await createCandidature({
-        userId: ETUDIANT_ID,
         stageId: selectedStage.id,
-        message: messageCandidature,
+        message: messageCandidature
       })
 
       setSucces('Candidature envoyée avec succès !')

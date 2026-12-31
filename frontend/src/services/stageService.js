@@ -1,9 +1,11 @@
 
-const API_URL = "http://localhost:3000/stages";
+import apiFetch from './api';
+
+const API_URL = '/stages';
 
 // Récupérer toutes les offres
 export async function getStages() {
-  const response = await fetch(API_URL);
+  const response = await apiFetch(API_URL);
 
   if (!response.ok) {
     throw new Error("Erreur lors du chargement des offres");
@@ -14,7 +16,7 @@ export async function getStages() {
 
 // Récupérer une offre par son ID
 export async function getStageById(id) {
-  const response = await fetch(`${API_URL}/${id}`);
+  const response = await apiFetch(`${API_URL}/${id}`);
 
   if (response.status === 404) {
     throw new Error("Stage introuvable");
@@ -27,8 +29,9 @@ export async function getStageById(id) {
   return response.json();
 }
 
+// Supprimer un stage
 export async function deleteStage(id) {
-  const response = await fetch(`${API_URL}/${id}`, {
+  const response = await apiFetch(`${API_URL}/${id}`, {
     method: "DELETE",
   });
 
@@ -43,13 +46,10 @@ export async function deleteStage(id) {
   return response.json();
 }
 
-
+// Ajouter un stage
 export async function createStage(data) {
-  const response = await fetch(API_URL, {
+  const response = await apiFetch(API_URL, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
     body: JSON.stringify(data),
   });
 
@@ -60,12 +60,10 @@ export async function createStage(data) {
   return response.json();
 }
 
+// Modifier un stage
 export async function updateStage(id, data) {
-  const response = await fetch(`${API_URL}/${id}`, {
+  const response = await apiFetch(`${API_URL}/${id}`, {
     method: "PATCH",
-    headers: {
-      "Content-Type": "application/json",
-    },
     body: JSON.stringify(data),
   });
 

@@ -1,3 +1,4 @@
+
 import {
   Body,
   Controller,
@@ -7,19 +8,26 @@ import {
   ParseIntPipe,
   Patch,
   Post,
+  UseGuards,
 } from '@nestjs/common';
+
 import { StagesService } from './stages.service';
 
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { RolesGuard } from '../auth/guards/roles.guard';
+import { Roles } from '../auth/decorators/roles.decorator';
+
+@UseGuards(JwtAuthGuard, RolesGuard)
 @Controller('stages')
 export class StagesController {
   constructor(private readonly stagesService: StagesService) {}
 
+  // Tous les utilisateurs connectés
   @Get()
   findAll() {
     return this.stagesService.findAll();
   }
 
-  // IMPORTANT : cette route doit être AVANT @Get(':id')
   @Get('ville/:ville')
   findByVille(@Param('ville') ville: string) {
     return this.stagesService.findByVille(ville);
@@ -30,17 +38,24 @@ export class StagesController {
     return this.stagesService.findOne(id);
   }
 
+  // ADMIN uniquement
   @Post()
+  @Roles('ADMIN')
   create(@Body() data: any) {
     return this.stagesService.create(data);
   }
 
   @Patch(':id')
-  update(@Param('id', ParseIntPipe) id: number, @Body() data: any) {
+  @Roles('ADMIN')
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() data: any,
+  ) {
     return this.stagesService.update(id, data);
   }
 
   @Delete(':id')
+  @Roles('ADMIN')
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.stagesService.remove(id);
   }
